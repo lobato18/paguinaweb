@@ -1,5 +1,65 @@
 [
   {
+    "slug": "ransomware-que-es-y-como-reducir-el-riesgo-en-casa",
+    "title": "Ransomware: qué es y cómo reducir el riesgo en casa",
+    "date": "2026-11-29",
+    "summary": "Descubre qué es el ransomware, cómo proteger tu PC y qué hacer si te infectas. Consejos prácticos y pasos concretos para mantenerte seguro.",
+    "tag": "Seguridad",
+    "readTime": "3 min",
+    "topic": "Ransomware: qué es y cómo reducir el riesgo en casa",
+    "sections": [
+      {
+        "heading": "¿Qué es el ransomware?",
+        "paragraphs": [
+          "El ransomware es un tipo de malware que cifra los archivos de tu ordenador y te pide un rescate para desbloquearlos. Los ciberdelincuentes utilizan técnicas sofisticadas para infectar tu PC, escondiéndose en emails, enlaces sospechosos o en actualizaciones falsas.",
+          "Este ciberataque no solo puede causar daños económicos, sino que también puede afectar tus datos personales y privacidad. Es importante estar preparado para evitar y mitigar posibles riesgos."
+        ]
+      },
+      {
+        "heading": "Cómo proteger tu PC",
+        "paragraphs": [
+          "La mejor forma de evitar el ransomware es prevenir su llegada. Usa un antivirus de confianza y mantén tu sistema operativo y programas actualizados. Los desarrolladores suelen solucionar vulnerabilidades de seguridad en las actualizaciones.",
+          "Crea copias de seguridad regularmente de tus datos importantes. Usa un servicio de nube o una unidad externa. De esta manera, si tu PC se infecta, podrás recuperar tus archivos sin pagar el rescate."
+        ]
+      },
+      {
+        "heading": "Detectar un ransomware",
+        "paragraphs": [
+          "Los síntomas de un ransomware incluyen la aparición de ventanas emergentes que advierten sobre la infección y piden un pago para desbloquear los archivos. Tu sistema puede volverse lento o inoperativo.",
+          "Observa cambios anormales en tu PC, como la aparición de nuevos software o la aparición de ventanas emergentes. Si sospechas que tu ordenador está infectado, desconéctalo inmediatamente de Internet y busca ayuda profesional."
+        ]
+      },
+      {
+        "heading": "Consejos para reducir el riesgo",
+        "paragraphs": [
+          "Educa a los miembros de tu hogar sobre la seguridad en línea. Instrúyelos en no abrir correos electrónicos de remitentes dudosos o enlaces sospechosos.",
+          "Instala una protección de red para bloquear intentos de acceso no autorizados. Esto no solo previene ransomware, sino que también ayuda a proteger tu red de otros tipos de malware."
+        ]
+      },
+      {
+        "heading": "Errores comunes y cuándo pedir ayuda",
+        "paragraphs": [
+          "Un error común es pensar que los antivirus son infalibles. Aunque son fundamentales, no protegen de todos los tipos de malware. Otra mala práctica es no tener una copia de seguridad regular. Si no tienes una, considera contratar un servicio de copias de seguridad en la nube.",
+          "Si sospechas que tu ordenador está infectado, no intentes desbloquear los archivos por tu cuenta. Pide ayuda a un profesional de la informática de confianza para evitar hacer cosas que empeoren la situación."
+        ]
+      },
+      {
+        "heading": "Conclusión",
+        "paragraphs": [
+          "En resumen, el ransomware es una amenaza seria que todos los usuarios de ordenadores deben considerar. Con un plan de protección adecuado y actitudes seguras, puedes mantener tus datos a salvo. Si necesitas ayuda, no dudes en contactar con TecnoLobato por WhatsApp. Estamos aquí para garantizar que tu experiencia de usuario en casa sea lo más segura posible."
+        ]
+      }
+    ],
+    "tips": [
+      "Elije un buen antivirus y actualiza regularmente",
+      "Realiza copias de seguridad de forma constante",
+      "No abraces correos electrónicos de remitentes desconocidos",
+      "Instala un firewall para proteger tu red",
+      "Educate a todos los miembros de tu hogar sobre seguridad en línea"
+    ],
+    "conclusion": "En resumen, el ransomware es una amenaza seria que todos los usuarios de ordenadores deben considerar. Con un plan de protección adecuado y actitudes seguras, puedes mantener tus datos a salvo. Si necesitas ayuda, no dudes en contactar con TecnoLobato por WhatsApp. Estamos aquí para garantizar que tu experiencia de usuario en casa sea lo más segura posible."
+  },
+  {
     "slug": "por-que-deberias-instalar-las-actualizaciones-de-seguridad",
     "title": "¿Por qué instalar las actualizaciones de seguridad de tu PC?",
     "date": "2026-11-28",
