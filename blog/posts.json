@@ -1,5 +1,53 @@
 [
   {
+    "slug": "dns-el-directorio-que-hace-funcionar-internet",
+    "title": "DNS: el directorio que hace funcionar internet",
+    "date": "2026-12-03",
+    "summary": "Descubre cómo los servidores DNS transforman las direcciones humanas en IP para que puedas navegar por internet sin problemas. Aprende a configurarlos correctamente y cuándo pedir ayuda.",
+    "tag": "Redes",
+    "readTime": "3 min",
+    "topic": "DNS: el directorio que hace funcionar internet",
+    "sections": [
+      {
+        "heading": "¿Qué son los servidores DNS?",
+        "paragraphs": [
+          "Los servidores DNS, o Dominio Nombre de Servidor, son como el teléfono del internet. Almacenan y traducen los nombres de dominio que ingresas en tu navegador, como tecnolobato.es, en direcciones IP numéricas que el ordenador puede entender, como 93.184.216.34. Esto permite que navegues por internet con facilidad.",
+          "A través de este proceso, los servidores DNS permiten que incluso usuarios sin conocimientos técnicos puedan acceder a los sitios web que quieren visitar, ya que los nombres de dominio son más fáciles de recordar y escribir que las direcciones IP."
+        ]
+      },
+      {
+        "heading": "Cómo configurar DNS correctamente",
+        "paragraphs": [
+          "Para configurar correctamente los DNS en tu ordenador, puedes seguir estos pasos: 1. Accede a la configuración de tu red, generalmente a través de la opción 'Redes' o 'Configuración de red' en los ajustes del sistema. 2. Busca la opción para cambiar la dirección IP del servidor DNS y añade las direcciones de los servidores DNS que prefieras, como las oficiales de Google (8.8.8.8 y 8.8.4.4) o las de OpenDNS (208.67.222.222 y 208.67.220.220). 3. Guarda los cambios y espera a que tu ordenador se actualice con la nueva configuración."
+        ]
+      },
+      {
+        "heading": "Errores comunes y cuándo pedir ayuda",
+        "paragraphs": [
+          "Algunos errores comunes al configurar los DNS incluyen la introducción de direcciones IP incorrectas o la falta de actualización de la configuración. Si experimentas problemas como no poder acceder a ciertos sitios web, visitar páginas lentas o recibir mensajes de error, es posible que necesites ayuda. Si no puedes solucionar el problema por tu cuenta, no dudes en contactar con TecnoLobato por WhatsApp para que nuestro equipo de profesionales te asista."
+        ]
+      },
+      {
+        "heading": "Importancia de los DNS en tu PC",
+        "paragraphs": [
+          "Los DNS son vitales para el funcionamiento de internet, ya que permiten que los usuarios interactúen con el internet de manera intuitiva. Sin estos servidores, tendrías que memorizar las direcciones IP de todos los sitios web que visitas, lo cual sería ineficiente e imposible de recordar. Además, los DNS pueden ayudar a mejorar la seguridad de tu ordenador al restringir el acceso a sitios web potencialmente peligrosos."
+        ]
+      },
+      {
+        "heading": "Consejos prácticos",
+        "paragraphs": [
+          "Si decides cambiar los DNS de tu ordenador, asegúrate de que las nuevas direcciones sean confiables y seguras. Considera usar servicios de DNS de confianza, como los oficiales de Google o OpenDNS. También, si decides usar DNS públicos, recuerda que pueden rastrear tu actividad en internet, por lo que es importante estar al tanto de las políticas de privacidad de estos servicios."
+        ]
+      }
+    ],
+    "tips": [
+      "Asegúrate de tener siempre una conexión a internet estable antes de modificar los DNS en tu ordenador.",
+      "Realiza copias de seguridad de tu configuración de red antes de realizar cambios significativos.",
+      "Utiliza herramientas de prueba de velocidad de DNS para evaluar el rendimiento de los servidores que has elegido."
+    ],
+    "conclusion": "Ahora que sabes cómo los servidores DNS funcionan y cómo configurarlos correctamente, puedes disfrutar de una experiencia de navegación más segura y rápida. Si tienes dudas o necesitas ayuda, no dudes en contactar con TecnoLobato por WhatsApp. Nuestro equipo está a tu disposición para solucionar cualquier problema que puedas tener con tu ordenador."
+  },
+  {
     "slug": "que-es-una-vpn-y-que-no-puede-hacer-por-ti",
     "title": "VPN: ¿Qué es y cuáles son sus límites?",
     "date": "2026-12-02",
