@@ -1,5 +1,57 @@
 [
   {
+    "slug": "tcp-y-udp-dos-formas-de-enviar-datos",
+    "title": "TCP y UDP: dos formas de enviar datos",
+    "date": "2026-12-04",
+    "summary": "Descubre la diferencia entre TCP y UDP, cómo funcionan en tu PC y cuándo elegir una u otra para mejorar tu conexión a Internet y los juegos en línea.",
+    "tag": "Redes",
+    "readTime": "3 min",
+    "topic": "TCP y UDP: dos formas de enviar datos",
+    "sections": [
+      {
+        "heading": "¿Qué son TCP y UDP?",
+        "paragraphs": [
+          "TCP y UDP son dos protocolos de transporte utilizados en la red para enviar datos. TCP (Transmission Control Protocol) es más seguro y fiable, asegurando que los datos lleguen en el orden correcto. UDP (User Datagram Protocol), por otro lado, es más rápido y menos seguro, pero mejor para aplicaciones en tiempo real como juegos en línea.",
+          "La elección entre TCP y UDP depende del uso: para transmisiones de datos importantes como correos electrónicos o navegación web, TCP es la opción. Para streaming de video o juegos en línea, UDP es preferible."
+        ]
+      },
+      {
+        "heading": "Cómo TCP y UDP funcionan en tu PC",
+        "paragraphs": [
+          "Cuando navegas por Internet, TCP se encarga de dividir tus datos en paquetes, asegurarse de que lleguen en orden y reenviar los que se pierdan. Esto es ideal para tareas como la descarga de archivos o el correo electrónico, donde la fiabilidad es crucial.",
+          "UDP, en cambio, envía paquetes de datos directamente sin verificar si llegaron o si están en orden. Esto puede resultar en más errores, pero el tráfico es más rápido y fluido, ideal para aplicaciones en tiempo real."
+        ]
+      },
+      {
+        "heading": "Ejemplos prácticos de TCP y UDP",
+        "paragraphs": [
+          "TCP es perfecto para la descarga de archivos, ya que asegura que todos los paquetes lleguen en orden y sin errores. Por ejemplo, cuando descargas un juego de Steam, TCP garantiza que el juego se instale correctamente.",
+          "UDP se utiliza en juegos en línea y streaming de video. Por ejemplo, cuando juegas a videojuegos multijugador en línea, UDP permite un retraso mínimo en las transmisiones de datos, lo que mejora la experiencia de juego."
+        ]
+      },
+      {
+        "heading": "Errores comunes y cuándo pedir ayuda",
+        "paragraphs": [
+          "Un error común es confundir TCP y UDP en la configuración de red. Si experimentas problemas de conexión a Internet o retrasos en los juegos, revisa si has seleccionado el protocolo correcto.",
+          "Si no te sientes cómodo configurando tu red, es mejor pedir ayuda a un profesional. Al contactar con TecnoLobato por WhatsApp, nuestros técnicos te orientarán sobre la mejor configuración para tu uso diario."
+        ]
+      },
+      {
+        "heading": "Cuándo elegir TCP y cuándo UDP",
+        "paragraphs": [
+          "Para tareas que requieren fiabilidad y confiabilidad, como navegar por Internet o enviar correos electrónicos, TCP es la mejor opción. Si bien consume más recursos y es más lento, la seguridad y la fiabilidad son primordiales.",
+          "Para aplicaciones en tiempo real como juegos en línea o streaming de video, UDP es más adecuado. Aunque puede haber un mayor riesgo de errores, el rendimiento y la velocidad son cruciales."
+        ]
+      }
+    ],
+    "tips": [
+      "Si estás teniendo problemas de conexión a Internet, intenta cambiar a TCP o UDP en las configuraciones de tu router.",
+      "Para mejorar la experiencia de juego en línea, prueba a cambiar a UDP en las opciones de red de tu consola o PC.",
+      "Si no te sientes cómodo configurando tu red, no dudes en contactar con TecnoLobato por WhatsApp para obtener ayuda."
+    ],
+    "conclusion": "Ahora que has aprendido sobre TCP y UDP, puedes mejorar tu conexión a Internet y la experiencia de juego en línea. Si tienes más preguntas o necesitas ayuda con tu configuración, no dudes en ponerte en contacto con TecnoLobato por WhatsApp. Estamos aquí para ayudarte a optimizar tu PC y resolver cualquier problema que puedas tener."
+  },
+  {
     "slug": "dns-el-directorio-que-hace-funcionar-internet",
     "title": "DNS: el directorio que hace funcionar internet",
     "date": "2026-12-03",
