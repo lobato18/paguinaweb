@@ -17,7 +17,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="geo.region" content="ES-CA">
   <meta name="geo.placename" content="Chipiona, Cádiz">
-  <link rel="canonical" href="https://tecnolobato.one/">
+  <link rel="canonical" href="https://tecnolobato.com/">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="mobile-web-app-capable" content="yes">
@@ -30,8 +30,8 @@
   <meta property="og:site_name" content="TecnoLobato">
   <meta property="og:title" content="Montaje y Reparación de PC en Chipiona (Cádiz) · Presupuestos a Medida · TecnoLobato">
   <meta property="og:description" content="Taller informático en Chipiona (Cádiz): montaje de PC gaming, reparación, mantenimiento y presupuestos a medida con componentes LDLC. Atención directa por WhatsApp y montajes en directo por Twitch.">
-  <meta property="og:url" content="https://tecnolobato.one/">
-  <meta property="og:image" content="https://tecnolobato.one/logo.jpg">
+  <meta property="og:url" content="https://tecnolobato.com/">
+  <meta property="og:image" content="https://tecnolobato.com/logo.jpg">
   <meta property="og:image:width" content="300">
   <meta property="og:image:height" content="300">
   <meta property="og:image:alt" content="Logo de TecnoLobato, taller informático en Chipiona (Cádiz)">
@@ -40,7 +40,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Montaje y Reparación de PC en Chipiona (Cádiz) · Presupuestos a Medida · TecnoLobato">
   <meta name="twitter:description" content="Montajes, reparación, mantenimiento y configuraciones gaming en Chipiona (Cádiz). Presupuestos a medida con componentes LDLC, atención por WhatsApp y directos por Twitch.">
-  <meta name="twitter:image" content="https://tecnolobato.one/logo.jpg">
+  <meta name="twitter:image" content="https://tecnolobato.com/logo.jpg">
 
   <script type="application/ld+json">
   {
@@ -49,9 +49,9 @@
     "name": "TecnoLobato",
     "alternateName": "Servicios Informáticos TecnoLobato",
     "description": "Servicios informáticos en Chipiona (Cádiz): montaje de PC gaming, reparación de ordenadores, mantenimiento, limpieza, ampliación de SSD/RAM y configuraciones a medida. Presupuestos gratis por WhatsApp.",
-    "url": "https://tecnolobato.one/",
-    "image": "https://tecnolobato.one/logo.jpg",
-    "logo": "https://tecnolobato.one/logo.jpg",
+    "url": "https://tecnolobato.com/",
+    "image": "https://tecnolobato.com/logo.jpg",
+    "logo": "https://tecnolobato.com/logo.jpg",
     "telephone": "+34687397664",
     "email": "lobato.mo95@gmail.com",
     "priceRange": "€€",
@@ -1384,7 +1384,7 @@
     let lastGeneratedBudget = null;
 
     function ldlcSearchUrl(query) {
-      return `https://www.ldlc.com/es-es/s?q=${encodeURIComponent(query)}`;
+      return `https://www.ldlc.com/es-es/search/${encodeURIComponent(query)}/`;
     }
 
     const LDLC_CATALOG = {
@@ -1545,6 +1545,9 @@
     const BUDGET_TIER_ORDER = ['gamaEntrada', 'gamaMedia', 'gamaAlta', 'gama4k', 'gama4kPlus', 'gama4kPro', 'gamaExtreme', 'homeServer'];
     let selectedBudgetTier = 'gamaMedia';
     let customRecommendation = null;
+    let activeBuild = null;
+    let preview3DView = 'right';
+    let previewGlassOpen = true;
     let wizardStep = 0;
     const wizardAnswers = { use: null, resolution: null, budget: null, extras: [] };
 
@@ -1576,6 +1579,107 @@
       { id: 'rgb', label: 'Iluminación RGB', desc: 'Ventiladores y tiras ARGB' },
       { id: 'os', label: 'Windows instalado', desc: 'Sistema y programas listos' },
       { id: 'peripherals', label: 'Monitor y periféricos', desc: 'Los presupuestamos aparte' }
+    ];
+
+    const BUILD_COMPONENTS = [
+      {
+        id: 'cpu',
+        label: 'Procesador',
+        icon: '🧠',
+        match: /procesador/i,
+        pieceType: 'Procesador',
+        options: [
+          { key: 'r5-5600', nombre: 'AMD Ryzen 5 5600', precio: 119.95, url: ldlcSearchUrl('Ryzen 5 5600'), socket: 'AM4', brand: 'AMD', cores: 6 },
+          { key: 'r5-9600x', nombre: 'AMD Ryzen 5 9600X', precio: 199.00, url: ldlcSearchUrl('Ryzen 5 9600X'), socket: 'AM5', brand: 'AMD', cores: 6 },
+          { key: 'r7-9700x', nombre: 'AMD Ryzen 7 9700X', precio: 279.00, url: ldlcSearchUrl('Ryzen 7 9700X'), socket: 'AM5', brand: 'AMD', cores: 8 },
+          { key: 'r7-9800x3d', nombre: 'AMD Ryzen 7 9800X3D', precio: 479.00, url: ldlcSearchUrl('Ryzen 7 9800X3D'), socket: 'AM5', brand: 'AMD', cores: 8 },
+          { key: 'r9-9950x3d', nombre: 'AMD Ryzen 9 9950X3D', precio: 699.00, url: ldlcSearchUrl('Ryzen 9 9950X3D'), socket: 'AM5', brand: 'AMD', cores: 16 }
+        ]
+      },
+      {
+        id: 'gpu',
+        label: 'Tarjeta gráfica',
+        icon: '🎮',
+        match: /gráfica|grafica/i,
+        pieceType: 'Tarjeta Gráfica',
+        options: [
+          { key: 'none', nombre: 'Sin GPU dedicada', precio: 0, url: ldlcSearchUrl(''), none: true, fans: 0, length: 0, brand: 'none', vram: 0, psu: 0 },
+          { key: 'rx6600', nombre: 'ASUS Radeon RX 6600 8GB', precio: 199.00, url: ldlcSearchUrl('ASUS Radeon RX 6600'), fans: 2, length: 220, brand: 'amd', vram: 8, psu: 500 },
+          { key: 'rx9060xt', nombre: 'ASUS Radeon RX 9060 XT 16GB', precio: 379.00, url: ldlcSearchUrl('ASUS Radeon RX 9060 XT 16GB'), fans: 2, length: 280, brand: 'amd', vram: 16, psu: 650 },
+          { key: 'rx9070xt', nombre: 'Sapphire Radeon RX 9070 XT 16GB', precio: 749.00, url: ldlcSearchUrl('Sapphire Radeon RX 9070 XT'), fans: 3, length: 330, brand: 'amd', vram: 16, psu: 850 },
+          { key: 'rtx5080', nombre: 'MSI GeForce RTX 5080 16GB GDDR7', precio: 1199.00, url: ldlcSearchUrl('MSI GeForce RTX 5080 16GB'), fans: 3, length: 330, brand: 'nvidia', vram: 16, psu: 850 },
+          { key: 'rtx5090', nombre: 'MSI GeForce RTX 5090 32GB GDDR7', precio: 2299.00, url: ldlcSearchUrl('MSI GeForce RTX 5090 32GB'), fans: 3, length: 360, brand: 'nvidia', vram: 32, psu: 1200 }
+        ]
+      },
+      {
+        id: 'cooling',
+        label: 'Refrigeración',
+        icon: '❄️',
+        match: /refriger|disipador/i,
+        pieceType: 'Refrigeración',
+        options: [
+          { key: 'assassin-x', nombre: 'Thermalright Assassin X 120', precio: 19.95, url: ldlcSearchUrl('Thermalright Assassin X 120'), type: 'air', radiator: 0, rgb: false },
+          { key: 'assassin-king', nombre: 'Thermalright Assassin King 120 SE ARGB', precio: 23.00, url: ldlcSearchUrl('Thermalright Assassin King 120'), type: 'air', radiator: 0, rgb: true },
+          { key: 'freezer-240', nombre: 'Arctic Liquid Freezer III 240', precio: 89.00, url: ldlcSearchUrl('Arctic Liquid Freezer III 240'), type: 'aio', radiator: 240, rgb: false },
+          { key: 'freezer-360', nombre: 'Arctic Liquid Freezer III 360 ARGB', precio: 109.00, url: ldlcSearchUrl('Arctic Liquid Freezer III 360 ARGB'), type: 'aio', radiator: 360, rgb: true },
+          { key: 'freezer-420', nombre: 'Arctic Liquid Freezer III 420 ARGB', precio: 149.00, url: ldlcSearchUrl('Arctic Liquid Freezer III 420 ARGB'), type: 'aio', radiator: 420, rgb: true }
+        ]
+      },
+      {
+        id: 'ram',
+        label: 'Memoria RAM',
+        icon: '⚡',
+        match: /memoria/i,
+        pieceType: 'Memoria RAM',
+        options: [
+          { key: 'ddr4-16', nombre: 'Corsair Vengeance LPX 16GB (2x8GB) DDR4 3200', precio: 79.95, url: ldlcSearchUrl('Corsair Vengeance LPX 16GB DDR4 3200'), ddr: 'DDR4', sticks: 2, capacity: 16, rgb: false },
+          { key: 'ddr4-32', nombre: 'Corsair Vengeance LPX 32GB (2x16GB) DDR4 3200', precio: 159.95, url: ldlcSearchUrl('Corsair Vengeance LPX 32GB DDR4 3200'), ddr: 'DDR4', sticks: 2, capacity: 32, rgb: false },
+          { key: 'ddr5-32', nombre: 'Kingston FURY Beast 32GB (2x16GB) DDR5 6000 CL30', precio: 219.00, url: ldlcSearchUrl('Kingston FURY Beast DDR5 32GB 6000'), ddr: 'DDR5', sticks: 2, capacity: 32, rgb: false },
+          { key: 'ddr5-64', nombre: 'Kingston FURY Beast 64GB (2x32GB) DDR5 6000 CL30', precio: 379.00, url: ldlcSearchUrl('Kingston FURY Beast DDR5 64GB 6000'), ddr: 'DDR5', sticks: 2, capacity: 64, rgb: false },
+          { key: 'ddr5-64-rgb', nombre: 'Kingston FURY Renegade 64GB (2x32GB) DDR5 6000 CL30', precio: 399.00, url: ldlcSearchUrl('Kingston FURY Renegade DDR5 64GB'), ddr: 'DDR5', sticks: 2, capacity: 64, rgb: true }
+        ]
+      },
+      {
+        id: 'storage',
+        label: 'Almacenamiento',
+        icon: '💾',
+        match: /almacenamiento/i,
+        pieceType: 'Almacenamiento',
+        options: [
+          { key: 'nv3-1tb', nombre: 'Kingston NV3 1TB NVMe PCIe 4.0', precio: 99.00, url: ldlcSearchUrl('Kingston NV3 1TB'), capacity: 1, type: 'nvme' },
+          { key: '990-1tb', nombre: 'Samsung 990 Pro 1TB NVMe PCIe 4.0', precio: 109.00, url: ldlcSearchUrl('Samsung 990 Pro 1TB'), capacity: 1, type: 'nvme' },
+          { key: '990-2tb', nombre: 'Samsung 990 Pro 2TB NVMe PCIe 4.0', precio: 189.00, url: ldlcSearchUrl('Samsung 990 Pro 2TB'), capacity: 2, type: 'nvme' },
+          { key: '990-4tb', nombre: 'Samsung 990 Pro 4TB NVMe PCIe 4.0', precio: 329.00, url: ldlcSearchUrl('Samsung 990 Pro 4TB'), capacity: 4, type: 'nvme' }
+        ]
+      },
+      {
+        id: 'psu',
+        label: 'Fuente',
+        icon: '🔌',
+        match: /fuente/i,
+        pieceType: 'Fuente',
+        options: [
+          { key: 'cx650', nombre: 'Corsair CX650 650W 80+ Bronze', precio: 59.95, url: ldlcSearchUrl('Corsair CX650'), watts: 650 },
+          { key: 'rm750e', nombre: 'Corsair RM750e 750W Gold', precio: 109.00, url: ldlcSearchUrl('Corsair RM750e'), watts: 750 },
+          { key: 'rm850e', nombre: 'Corsair RM850e 850W Gold ATX 3.1', precio: 139.00, url: ldlcSearchUrl('Corsair RM850e'), watts: 850 },
+          { key: 'rm1000e', nombre: 'Corsair RM1000e 1000W Gold ATX 3.1', precio: 169.00, url: ldlcSearchUrl('Corsair RM1000e'), watts: 1000 },
+          { key: 'rm1200x', nombre: 'Corsair RM1200x Shift 1200W Gold ATX 3.1', precio: 249.00, url: ldlcSearchUrl('Corsair RM1200x Shift'), watts: 1200 }
+        ]
+      },
+      {
+        id: 'case',
+        label: 'Caja',
+        icon: '🗄️',
+        match: /caja/i,
+        pieceType: 'Caja',
+        options: [
+          { key: 'focus-g', nombre: 'Fractal Design Focus G', precio: 64.95, url: ldlcSearchUrl('Fractal Focus G'), size: 'mid', color: '#1f2937', accent: '#22d3ee', maxGpu: 380, fans: 2, glass: true },
+          { key: '3000d', nombre: 'Corsair 3000D Airflow', precio: 89.00, url: ldlcSearchUrl('Corsair 3000D Airflow'), size: 'mid', color: '#111827', accent: '#34d399', maxGpu: 360, fans: 3, glass: true },
+          { key: '4000d', nombre: 'Corsair 4000D Airflow', precio: 99.00, url: ldlcSearchUrl('Corsair 4000D Airflow'), size: 'mid', color: '#0f172a', accent: '#22d3ee', maxGpu: 360, fans: 2, glass: true },
+          { key: 'antec-c8', nombre: 'Antec C8 Curve Wood', precio: 149.00, url: ldlcSearchUrl('Antec C8 Curve Wood'), size: 'full', color: '#292524', accent: '#d6a86a', maxGpu: 400, fans: 3, glass: true },
+          { key: 'north-xl', nombre: 'Fractal Design North XL', precio: 179.00, url: ldlcSearchUrl('Fractal Design North XL'), size: 'full', color: '#1c1917', accent: '#d6a86a', maxGpu: 413, fans: 3, glass: true }
+        ]
+      }
     ];
 
     function formatBudgetEuro(value) {
@@ -1641,8 +1745,174 @@
         extras: [],
         notes: [],
         warnings: [],
-        custom: false
+        custom: false,
+        source: { tier: tierId }
       };
+    }
+
+    function findComponentIndex(build, slot) {
+      const pieces = build.piezas || [];
+      if (slot.id === 'storage') {
+        let index = pieces.findIndex((piece) => /^almacenamiento/i.test(String(piece.tipo)) && !/extra|datos/i.test(String(piece.tipo)));
+        if (index < 0) index = pieces.findIndex((piece) => /^almacenamiento/i.test(String(piece.tipo)));
+        return index;
+      }
+      return pieces.findIndex((piece) => slot.match.test(String(piece.tipo)));
+    }
+
+    function findComponentPiece(build, slot) {
+      const index = findComponentIndex(build, slot);
+      return index >= 0 ? build.piezas[index] : null;
+    }
+
+    function findComponentOption(build, slot) {
+      const piece = findComponentPiece(build, slot);
+      if (!piece) return null;
+      return slot.options.find((option) => option.key === piece.optionKey) ||
+        slot.options.find((option) => option.nombre === piece.nombre) ||
+        null;
+    }
+
+    function setBuildComponentPiece(build, slot, option) {
+      const pieces = build.piezas || [];
+      const index = findComponentIndex(build, slot);
+      if (!option || option.none) {
+        if (index >= 0) pieces.splice(index, 1);
+        return;
+      }
+      const tipo = index >= 0 ? pieces[index].tipo : slot.pieceType;
+      const piece = { tipo, nombre: option.nombre, precio: option.precio, url: option.url, optionKey: option.key };
+      if (index >= 0) pieces[index] = piece;
+      else pieces.push(piece);
+    }
+
+    function getBuildSpecs(build) {
+      const spec = (slotId) => {
+        const slot = BUILD_COMPONENTS.find((item) => item.id === slotId);
+        const option = slot ? findComponentOption(build, slot) : null;
+        return option || { nombre: '' };
+      };
+      const gpu = spec('gpu');
+      const cooler = spec('cooling');
+      const ram = spec('ram');
+      const psu = spec('psu');
+      const storage = spec('storage');
+      const caseSpec = spec('case');
+      const cpu = spec('cpu');
+      const gpuShort = gpu.none ? 'SIN GPU' : /5090/.test(gpu.nombre) ? 'RTX 5090' : /5080/.test(gpu.nombre) ? 'RTX 5080' : /9070/.test(gpu.nombre) ? 'RX 9070 XT' : /9060/.test(gpu.nombre) ? 'RX 9060 XT' : /6600/.test(gpu.nombre) ? 'RX 6600' : 'GPU';
+      return {
+        cpu,
+        gpu: { ...gpu, short: gpuShort },
+        cooler,
+        ram,
+        psu,
+        storage,
+        case: caseSpec,
+        isServer: build.baseTier === 'homeServer',
+        rgb: Boolean((build.extras || []).includes('rgb') || cooler.rgb || ram.rgb || /argb|rgb/i.test([gpu.nombre, caseSpec.nombre].join(' ')))
+      };
+    }
+
+    function autoAdjustPsu(build, gpuOption) {
+      if (!gpuOption || !gpuOption.psu) return;
+      const psuSlot = BUILD_COMPONENTS.find((slot) => slot.id === 'psu');
+      const current = findComponentOption(build, psuSlot);
+      if (!current || Number(current.watts || 0) >= gpuOption.psu) return;
+      const target = psuSlot.options
+        .filter((option) => option.watts >= gpuOption.psu)
+        .sort((a, b) => a.watts - b.watts)[0];
+      if (!target) return;
+      setBuildComponentPiece(build, psuSlot, target);
+      build.customNotes.push(`Fuente ajustada a ${target.nombre} para alimentar la ${gpuOption.nombre}.`);
+    }
+
+    function changeBuildComponent(slotId, optionKey) {
+      if (!activeBuild) return;
+      const slot = BUILD_COMPONENTS.find((item) => item.id === slotId);
+      const option = slot && slot.options.find((item) => item.key === optionKey);
+      if (!slot || !option) return;
+
+      setBuildComponentPiece(activeBuild, slot, option);
+      activeBuild.customized = true;
+      activeBuild.customNotes = [];
+      activeBuild.customWarnings = [];
+
+      if (slotId === 'gpu') autoAdjustPsu(activeBuild, option);
+
+      const specs = getBuildSpecs(activeBuild);
+      if (specs.gpu.length && specs.case.maxGpu && specs.gpu.length > specs.case.maxGpu) {
+        activeBuild.customWarnings.push(`La ${specs.gpu.nombre} mide ${specs.gpu.length} mm y la caja admite hasta ${specs.case.maxGpu} mm. Elige una caja más amplia.`);
+      }
+      if (specs.gpu.psu && specs.psu.watts && specs.psu.watts < specs.gpu.psu) {
+        activeBuild.customWarnings.push(`La fuente de ${specs.psu.watts} W se queda corta para la ${specs.gpu.nombre}; recomendamos al menos ${specs.gpu.psu} W.`);
+      }
+      if (slotId === 'cpu' && specs.cpu.socket === 'AM4' && activeBuild.baseTier !== 'homeServer') {
+        activeBuild.customWarnings.push('El Ryzen 5 5600 es AM4 y esta configuración usa placa AM5. Elige un procesador AM5.');
+      }
+      if (slotId === 'ram' && specs.ram.ddr === 'DDR4' && activeBuild.baseTier !== 'homeServer') {
+        activeBuild.customWarnings.push('La memoria DDR4 no es compatible con una placa AM5; elige DDR5.');
+      }
+
+      renderBudgetPanel(activeBuild);
+    }
+
+    function resetBuildCustomization() {
+      if (!activeBuild) return;
+      let build = null;
+      if (activeBuild.source && activeBuild.source.answers) {
+        build = buildRecommendedBuild(activeBuild.source.answers);
+      } else if (activeBuild.source && activeBuild.source.tier) {
+        build = catalogBuild(activeBuild.source.tier);
+      } else if (activeBuild.baseTier) {
+        build = catalogBuild(activeBuild.baseTier);
+      }
+      if (!build) return;
+      if (build.source && build.source.answers) customRecommendation = build;
+      renderBudgetPanel(build);
+    }
+
+    function budgetCustomizerHtml(build) {
+      const isServer = build.baseTier === 'homeServer';
+      const availableOptions = (slot) => {
+        if (slot.id === 'cpu') {
+          return slot.options.filter((option) => isServer ? option.socket === 'AM4' : option.socket === 'AM5');
+        }
+        if (slot.id === 'ram') {
+          return slot.options.filter((option) => isServer ? option.ddr === 'DDR4' : option.ddr === 'DDR5');
+        }
+        return slot.options;
+      };
+
+      const selects = BUILD_COMPONENTS.map((slot) => {
+        const current = findComponentOption(build, slot);
+        const options = availableOptions(slot);
+        const currentName = current ? current.nombre : (findComponentPiece(build, slot) || {}).nombre;
+        const optionHtml = options.map((option) => {
+          const selected = current ? option.key === current.key : option.nombre === currentName;
+          const suffix = option.none ? 'Sin coste' : formatBudgetEuro(option.precio);
+          return `<option value="${option.key}" ${selected ? 'selected' : ''}>${escapeBudgetHtml(option.nombre)} · ${escapeBudgetHtml(suffix)}</option>`;
+        }).join('');
+        const fallback = current || options.some((option) => option.nombre === currentName)
+          ? ''
+          : `<option value="" selected disabled>Actual: ${escapeBudgetHtml(currentName || 'Sin componente')}</option>`;
+        return `<label class="block min-w-0">
+          <span class="mb-1 flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-slate-400">${slot.icon} ${escapeBudgetHtml(slot.label)}</span>
+          <select onchange="changeBuildComponent('${slot.id}', this.value)" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-[11px] font-semibold text-slate-200 outline-none transition focus:border-emerald-500">
+            ${fallback}${optionHtml}
+          </select>
+        </label>`;
+      }).join('');
+
+      return `<details class="mt-4 rounded-xl border border-slate-800 bg-slate-950/40 p-3" ${build.customized ? 'open' : ''}>
+        <summary class="cursor-pointer select-none text-xs font-black text-white">
+          🛠️ Personalizar componentes
+          <span class="ml-1 text-[10px] font-semibold text-slate-500">(se refleja en la vista 3D)</span>
+        </summary>
+        <div class="mt-3 grid gap-3 sm:grid-cols-2">${selects}</div>
+        <button type="button" onclick="resetBuildCustomization()" class="mt-3 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-[11px] font-bold text-slate-300 transition hover:border-emerald-500 hover:text-white">
+          ↺ Volver a la configuración recomendada
+        </button>
+      </details>`;
     }
 
     function renderBudgetTabs(activeId) {
@@ -1672,6 +1942,14 @@
           </div>
         </div>
       `).join('');
+    }
+
+    function budgetComponentsText(piezas) {
+      return (piezas || []).map((piece, index) => {
+        const precio = formatBudgetEuro(piece.precio);
+        const url = piece.url ? `\n   🔗 ${piece.url}` : '';
+        return `${index + 1}. ${piece.tipo}: ${piece.nombre} - ${precio}${url}`;
+      }).join('\n');
     }
 
     function budgetWarningsHtml(build) {
@@ -1707,7 +1985,7 @@
 
       const totals = budgetTotals(build);
       const whatsappMessage = encodeURIComponent(
-        `Hola Jose Angel, quiero el presupuesto "${build.title}" de TecnoLobato por ${formatBudgetEuro(totals.total)}. Objetivo: ${build.target || build.uso}. ¿Me confirmas disponibilidad?`
+        `Hola Jose Angel, quiero el presupuesto "${build.title}" de TecnoLobato por ${formatBudgetEuro(totals.total)}. Objetivo: ${build.target || build.uso}.\n\nComponentes:\n${budgetComponentsText(build.piezas)}\n\n¿Me confirmas disponibilidad?`
       );
       const target = build.target
         ? `<span class="mt-2 inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-950/30 px-2.5 py-1 text-[10px] font-bold text-emerald-300">🎯 ${escapeBudgetHtml(build.target)}</span>`
@@ -2024,6 +2302,7 @@
 
       build.custom = true;
       build.label = `Recomendado · ${BUDGET_TIER_LABELS[baseTier]}`;
+      build.source = { answers: { ...answers, extras: (answers.extras || []).slice() } };
       if (use === 'stream') build.title = `${build.uso} + emisión en directo`;
       else if (use === 'work') build.title = `${build.uso} · uso profesional/ofimática`;
       else if (use === 'creator') build.title = `${build.uso} · edición y render`;
@@ -2107,6 +2386,7 @@
       build.label = `Presupuesto IA · ${BUDGET_TIER_LABELS[baseTier]}`;
       build.title = `Configuración ${BUDGET_TIER_LABELS[baseTier]}${budgetAmount ? ` · ~${budgetAmount} €` : ''}`;
       build.answers = { use, resolution, budget: budgetAmount, extras: [] };
+      build.source = { answers: { use, resolution, budget: budgetAmount, extras: [] } };
 
       const is4kTier = ['gama4k', 'gama4kPlus', 'gama4kPro', 'gamaExtreme'].includes(baseTier);
       if (resolution === '4k' && !is4kTier) {
@@ -2153,7 +2433,7 @@
       `).join('');
       const warnings = (build.warnings || []).map((warning) => `<div class="mt-2 rounded-lg border border-amber-500/40 bg-amber-950/20 px-2.5 py-2 text-[10px] leading-relaxed text-amber-200">⚠️ ${escapeBudgetHtml(warning)}</div>`).join('');
       const notes = (build.notes || []).map((note) => `<div class="text-[10px] text-emerald-200/80">• ${escapeBudgetHtml(note)}</div>`).join('');
-      const whatsappMessage = encodeURIComponent(`Hola Jose Angel, la IA me ha hecho este presupuesto: ${build.title} por ${formatBudgetEuro(totals.total)}. Objetivo: ${build.target || build.uso}`);
+      const whatsappMessage = encodeURIComponent(`Hola Jose Angel, la IA me ha hecho este presupuesto: ${build.title} por ${formatBudgetEuro(totals.total)}. Objetivo: ${build.target || build.uso}.\n\nComponentes:\n${budgetComponentsText(build.piezas)}`);
 
       return `
         <div class="border border-emerald-500/40 rounded-xl p-3 bg-slate-950/70">
@@ -2268,14 +2548,34 @@
         return;
       }
 
-      appendMessage('bot', 'Consultando componentes y stock en catálogo LDLC.com... 🐺');
+      appendMessage('bot', 'Consultando con la IA local de Ollama y analizando catálogo... 🐺');
       const container = document.getElementById('chat-messages');
       const loadingNode = container.lastChild;
 
-      setTimeout(() => {
+      // Intentar consulta inteligente a Ollama local
+      const promptOllama = `Eres el asistente experto en hardware y presupuestos de PC de TecnoLobato en Chipiona (Cádiz). El cliente solicita: "${text}". Recomienda una configuración adecuada ajustada a su presupuesto y uso explicando brevemente por qué eliges esos componentes de forma concisa y cercana (máximo 3 párrafos cortos).`;
+
+      fetch('http://localhost:11434/api/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'llama3.2',
+          prompt: promptOllama,
+          stream: false
+        })
+      })
+      .then(res => res.json())
+      .then(data => {
+        const aiResponse = data.response || '';
+        const budgetCard = buildLDLCBudget(text);
+        loadingNode.innerHTML = `<div class="mb-3 text-slate-300 leading-relaxed">${aiResponse.replace(/\n/g, '<br>')}</div>` + budgetCard;
+        container.scrollTop = container.scrollHeight;
+      })
+      .catch(err => {
+        console.warn('Ollama no disponible o error en fallback:', err);
         loadingNode.innerHTML = buildLDLCBudget(text);
         container.scrollTop = container.scrollHeight;
-      }, 600);
+      });
     }
 
     function openOrderModal() {
@@ -2286,9 +2586,8 @@
       summary += `Uso: ${lastGeneratedBudget.uso}\n`;
       if (lastGeneratedBudget.target) summary += `Objetivo: ${lastGeneratedBudget.target}\n`;
       summary += `--------------------------------------\n`;
-      lastGeneratedBudget.piezas.forEach(p => {
-        summary += `• [${p.tipo}] ${p.nombre} -> ${p.precio.toFixed(2)}€\n`;
-      });
+      summary += `COMPONENTES (con enlace directo):\n`;
+      summary += `${budgetComponentsText(lastGeneratedBudget.piezas)}\n`;
       summary += `--------------------------------------\n`;
       summary += `Subtotal Piezas: ${lastGeneratedBudget.subtotal} €\n`;
       summary += `Montaje & Emisión Twitch: ${lastGeneratedBudget.montaje} €\n`;
@@ -2331,6 +2630,10 @@
         equipo: tituloEquipo,
         averia: `Presupuesto LDLC (${email})`,
         coste: costeTotal,
+        detalle: details,
+        componentes: lastGeneratedBudget && lastGeneratedBudget.piezas
+          ? lastGeneratedBudget.piezas.map((p) => ({ tipo: p.tipo, nombre: p.nombre, precio: p.precio, url: p.url }))
+          : [],
         fecha: new Date().toLocaleString("es-ES"),
         estado: "Aceptado Web"
       };
@@ -2358,11 +2661,13 @@
       btn.disabled = false;
       btn.innerHTML = "<span>✉️ Enviar Pedido a TecnoLobato</span>";
 
+      const confirmMessage = `Hola Jose Angel, soy ${name} y he aceptado el presupuesto de LDLC: ${tituloEquipo} por ${costeTotal}€.\n\nComponentes:\n${lastGeneratedBudget ? budgetComponentsText(lastGeneratedBudget.piezas) : ''}`;
+
       appendMessage('bot', `
         ✅ <strong>¡Presupuesto aceptado y enviado al Taller!</strong><br><br>
         La orden se ha sincronizado con la base de datos de <strong>TecnoLobato</strong>.<br><br>
         Para confirmar de inmediato con Jose Angel por WhatsApp, haz clic aquí:<br><br>
-        <a href="https://wa.me/34687397664?text=Hola%20Jose%20Angel,%20soy%20${encodeURIComponent(name)}%20y%20he%20aceptado%20el%20presupuesto%20de%20LDLC:%20${encodeURIComponent(tituloEquipo)}%20por%20${costeTotal}€" target="_blank" class="inline-block bg-[#25D366] hover:bg-[#1ebd59] text-white font-extrabold px-3 py-2 rounded-lg text-xs shadow">
+        <a href="https://wa.me/34687397664?text=${encodeURIComponent(confirmMessage)}" target="_blank" class="inline-block bg-[#25D366] hover:bg-[#1ebd59] text-white font-extrabold px-3 py-2 rounded-lg text-xs shadow">
           💬 Avisar por WhatsApp a Jose Angel
         </a>
       `, true);
